@@ -1,0 +1,56 @@
+name: macOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-analyze:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Verify version consistency
+        run: |
+          PLIST_SHORT=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" ResaleAI/Info.plist)
+          PLIST_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" ResaleAI/Info.plist)
+          echo "Info.plist CFBundleShortVersionString=$PLIST_SHORT CFBundleVersion=$PLIST_BUILD"
+          grep -q "MARKETING_VERSION = 1.3;" ResaleAI.xcodeproj/project.pbxproj
+          grep -q "CURRENT_PROJECT_VERSION = 3;" ResaleAI.xcodeproj/project.pbxproj
+
+      - name: Build Release (unsigned)
+        run: |
+          xcodebuild build \
+            -project ResaleAI.xcodeproj \
+            -scheme ResaleAI \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Run Unit Tests
+        run: |
+          xcodebuild test \
+            -project ResaleAI.xcodeproj \
+            -scheme ResaleAI \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Static Analyzer
+        run: |
+          xcodebuild analyze \
+            -project ResaleAI.xcodeproj \
+            -scheme ResaleAI \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO

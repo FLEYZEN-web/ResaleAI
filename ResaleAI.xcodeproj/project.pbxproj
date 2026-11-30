@@ -1,0 +1,623 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		T11111111111111111111101 /* ResaleAITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T22222222222222222222201 /* ResaleAITests.swift */; };
+		B99999999999999999999995 /* ProfileTransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999995 /* ProfileTransferService.swift */; };
+		B99999999999999999999994 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999994 /* AppPreferences.swift */; };
+		B99999999999999999999993 /* AnimatedNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999993 /* AnimatedNumber.swift */; };
+		B99999999999999999999991 /* IncomeStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999991 /* IncomeStream.swift */; };
+		B99999999999999999999992 /* CustomStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999992 /* CustomStreamView.swift */; };
+		B44444444444444444444444 /* WaiterEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A44444444444444444444444 /* WaiterEntry.swift */; };
+		B55555555555555555555555 /* SideJobEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55555555555555555555555 /* SideJobEntry.swift */; };
+		B66666666666666666666666 /* WaiterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A66666666666666666666666 /* WaiterView.swift */; };
+		B77777777777777777777777 /* SideJobsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77777777777777777777777 /* SideJobsView.swift */; };
+		B88888888888888888888888 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A88888888888888888888888 /* SettingsView.swift */; };
+		B11111111111111111111111 /* DJEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11111111111111111111111 /* DJEntry.swift */; };
+		B22222222222222222222222 /* DJView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22222222222222222222222 /* DJView.swift */; };
+		B33333333333333333333333 /* DJEntryFormSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A33333333333333333333333 /* DJEntryFormSheet.swift */; };
+		C9362D66B117BAEE958A7078 /* Deal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EF98B4507362457AEEE066 /* Deal.swift */; };
+		FF6A033DDAC569C131A0F133 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4009810280982BD492BCC97 /* MockData.swift */; };
+		4476EF0F7EA751944E3BB0B8 /* ResaleAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EACF301986E74314B9654B4 /* ResaleAIApp.swift */; };
+		97B4A3CFCAEE57D6E6F67C49 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5705664CD38A6FD51F66C2 /* Formatters.swift */; };
+		8828A599AF537AC7F9FDD30D /* GlassBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8A43FD0865941456E4B12E /* GlassBadge.swift */; };
+		0E56CC462A7FE0CB429B9337 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FFA1B69647CCF313F4BBBB /* GlassCard.swift */; };
+		75765D88FD7F719998267802 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0382DB39033D3421A4467D1D /* ContentView.swift */; };
+		E9989ACADFC5F52C216985F5 /* CategoryDonutChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FA02F7FA60FDE436629A0DE /* CategoryDonutChart.swift */; };
+		A9D9F8200F7BDC87B5F0AB6F /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3E294A8898027CC6CE4217 /* DashboardView.swift */; };
+		72EF133C26EC239E25C9A83F /* MetricCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F137248A53AA6C5F660484 /* MetricCard.swift */; };
+		1DAD2C38D036C898F1394D1C /* ProfitBarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635C4094784BFA0B104CC038 /* ProfitBarChart.swift */; };
+		E909EB4F87183EBE28301407 /* QuickTurnoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633392CBD0CD09C274D5ADBE /* QuickTurnoverView.swift */; };
+		B48ED7979140FC2505BD4C97 /* DealFormSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF4B79286F3D8E07F336FF2 /* DealFormSheet.swift */; };
+		A1FFFE55B26982A57FD79691 /* DealsTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B858761724DE827229C128 /* DealsTableView.swift */; };
+		BCDEA934D2501353B4C4CE9F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		T33333333333333333333301 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B25CF16007ABAFF9D21D5A6C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29C7B681C8D62CBAC94D51C0;
+			remoteInfo = ResaleAI;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		T33333333333333333333302 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29C7B681C8D62CBAC94D51C0 /* ResaleAI */;
+			targetProxy = T33333333333333333333301 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFileReference section */
+		T22222222222222222222201 /* ResaleAITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResaleAITests.swift; sourceTree = "<group>"; };
+		T22222222222222222222202 /* ResaleAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ResaleAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A99999999999999999999995 /* ProfileTransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTransferService.swift; sourceTree = "<group>"; };
+		A99999999999999999999994 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		A99999999999999999999993 /* AnimatedNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedNumber.swift; sourceTree = "<group>"; };
+		A99999999999999999999991 /* IncomeStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomeStream.swift; sourceTree = "<group>"; };
+		A99999999999999999999992 /* CustomStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomStreamView.swift; sourceTree = "<group>"; };
+		A44444444444444444444444 /* WaiterEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaiterEntry.swift; sourceTree = "<group>"; };
+		A55555555555555555555555 /* SideJobEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideJobEntry.swift; sourceTree = "<group>"; };
+		A66666666666666666666666 /* WaiterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaiterView.swift; sourceTree = "<group>"; };
+		A77777777777777777777777 /* SideJobsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideJobsView.swift; sourceTree = "<group>"; };
+		A88888888888888888888888 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A11111111111111111111111 /* DJEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DJEntry.swift; sourceTree = "<group>"; };
+		A22222222222222222222222 /* DJView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DJView.swift; sourceTree = "<group>"; };
+		A33333333333333333333333 /* DJEntryFormSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DJEntryFormSheet.swift; sourceTree = "<group>"; };
+		65EF98B4507362457AEEE066 /* Deal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deal.swift; sourceTree = "<group>"; };
+		D4009810280982BD492BCC97 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		3EACF301986E74314B9654B4 /* ResaleAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResaleAIApp.swift; sourceTree = "<group>"; };
+		2A5705664CD38A6FD51F66C2 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		8F8A43FD0865941456E4B12E /* GlassBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassBadge.swift; sourceTree = "<group>"; };
+		36FFA1B69647CCF313F4BBBB /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		0382DB39033D3421A4467D1D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9FA02F7FA60FDE436629A0DE /* CategoryDonutChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDonutChart.swift; sourceTree = "<group>"; };
+		7F3E294A8898027CC6CE4217 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		71F137248A53AA6C5F660484 /* MetricCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCard.swift; sourceTree = "<group>"; };
+		635C4094784BFA0B104CC038 /* ProfitBarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfitBarChart.swift; sourceTree = "<group>"; };
+		633392CBD0CD09C274D5ADBE /* QuickTurnoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickTurnoverView.swift; sourceTree = "<group>"; };
+		3CF4B79286F3D8E07F336FF2 /* DealFormSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealFormSheet.swift; sourceTree = "<group>"; };
+		C2B858761724DE827229C128 /* DealsTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealsTableView.swift; sourceTree = "<group>"; };
+		CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3FB6BD64A997C517BC11CC6E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7BAE1A757B1953C945D3E5B5 /* ResaleAI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ResaleAI.entitlements; sourceTree = "<group>"; };
+		9D107A8E6B8703D2B43D8307 /* ResaleAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ResaleAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CF5BDB0BEAFE176F9629192A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		T44444444444444444444401 /* ResaleAITests */ = {
+			isa = PBXGroup;
+			children = (
+				T22222222222222222222201 /* ResaleAITests.swift */,
+			);
+			path = ResaleAITests;
+			sourceTree = "<group>";
+		};
+		G55555555555555555555555 /* CustomStreams */ = {
+			isa = PBXGroup;
+			children = (
+				A99999999999999999999992,
+			);
+			path = CustomStreams;
+			sourceTree = "<group>";
+		};
+		G22222222222222222222222 /* Waiter */ = {
+			isa = PBXGroup;
+			children = (
+				A66666666666666666666666,
+			);
+			path = Waiter;
+			sourceTree = "<group>";
+		};
+		G33333333333333333333333 /* SideJobs */ = {
+			isa = PBXGroup;
+			children = (
+				A77777777777777777777777,
+			);
+			path = SideJobs;
+			sourceTree = "<group>";
+		};
+		G44444444444444444444444 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A88888888888888888888888,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		G11111111111111111111111 /* DJ */ = {
+			isa = PBXGroup;
+			children = (
+				A22222222222222222222222,
+				A33333333333333333333333,
+			);
+			path = DJ;
+			sourceTree = "<group>";
+		};
+		BEEFCCCFCDF538662993A788 /* ResaleAI */ = {
+			isa = PBXGroup;
+			children = (
+				BF657CFE8769AAE6C0570C29,
+				7CE75CD7A6F38545D3BDC99D,
+				58492F208780FA5EF3807E8F,
+				3EACF301986E74314B9654B4,
+				CFDBAC21689581B04CB7ABB5,
+				3FB6BD64A997C517BC11CC6E,
+				7BAE1A757B1953C945D3E5B5,
+			);
+			path = ResaleAI;
+			sourceTree = "<group>";
+		};
+		BF657CFE8769AAE6C0570C29 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A99999999999999999999991,
+				A44444444444444444444444,
+				A55555555555555555555555,
+				A11111111111111111111111,
+				65EF98B4507362457AEEE066,
+				D4009810280982BD492BCC97,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7CE75CD7A6F38545D3BDC99D /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				A99999999999999999999995,
+				A99999999999999999999994,
+				2A5705664CD38A6FD51F66C2,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		58492F208780FA5EF3807E8F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				G55555555555555555555555,
+				AF25E94FE9C780A02FA457BC,
+				E75C0BB6E100A0671F06FC26,
+				1588945062B54D1CA521AD99,
+				G11111111111111111111111,
+				G22222222222222222222222,
+				G33333333333333333333333,
+				G44444444444444444444444,
+				0382DB39033D3421A4467D1D,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AF25E94FE9C780A02FA457BC /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A99999999999999999999993,
+				8F8A43FD0865941456E4B12E,
+				36FFA1B69647CCF313F4BBBB,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		E75C0BB6E100A0671F06FC26 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				9FA02F7FA60FDE436629A0DE,
+				7F3E294A8898027CC6CE4217,
+				71F137248A53AA6C5F660484,
+				635C4094784BFA0B104CC038,
+				633392CBD0CD09C274D5ADBE,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		1588945062B54D1CA521AD99 /* Deals */ = {
+			isa = PBXGroup;
+			children = (
+				3CF4B79286F3D8E07F336FF2,
+				C2B858761724DE827229C128,
+			);
+			path = Deals;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				T22222222222222222222202 /* ResaleAITests.xctest */,
+				9D107A8E6B8703D2B43D8307 /* ResaleAI.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8C187010A2CC3BB89C44CF2E = {
+			isa = PBXGroup;
+			children = (
+				T44444444444444444444401 /* ResaleAITests */,
+				BEEFCCCFCDF538662993A788 /* ResaleAI */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29C7B681C8D62CBAC94D51C0 /* ResaleAI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D25ED0D5C344EB1BC636B9C3 /* Build configuration list for PBXNativeTarget "ResaleAI" */;
+			buildPhases = (
+				1CDF2F71A52B082132B04DFF /* Sources */,
+				CF5BDB0BEAFE176F9629192A /* Frameworks */,
+				C02F1309AF4906C92F1EAD44 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ResaleAI;
+			productName = ResaleAI;
+			productReference = 9D107A8E6B8703D2B43D8307 /* ResaleAI.app */;
+			productType = "com.apple.product-type.application";
+		};
+		T55555555555555555555501 /* ResaleAITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = T77777777777777777777701 /* Build configuration list for PBXNativeTarget "ResaleAITests" */;
+			buildPhases = (
+				T66666666666666666666601 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				T33333333333333333333302 /* PBXTargetDependency */,
+			);
+			name = ResaleAITests;
+			productName = ResaleAITests;
+			productReference = T22222222222222222222202 /* ResaleAITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B25CF16007ABAFF9D21D5A6C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					29C7B681C8D62CBAC94D51C0 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = 66ADD4F643D842E27788B73D /* Build configuration list for PBXProject "ResaleAI" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				Base,
+			);
+			mainGroup = 8C187010A2CC3BB89C44CF2E;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				29C7B681C8D62CBAC94D51C0 /* ResaleAI */,
+				T55555555555555555555501 /* ResaleAITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C02F1309AF4906C92F1EAD44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCDEA934D2501353B4C4CE9F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1CDF2F71A52B082132B04DFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B99999999999999999999995,
+				B99999999999999999999994,
+				B99999999999999999999993,
+				B99999999999999999999991,
+				B99999999999999999999992,
+				B44444444444444444444444,
+				B55555555555555555555555,
+				B66666666666666666666666,
+				B77777777777777777777777,
+				B88888888888888888888888,
+				B11111111111111111111111,
+				B22222222222222222222222,
+				B33333333333333333333333,
+
+				C9362D66B117BAEE958A7078,
+				FF6A033DDAC569C131A0F133,
+				4476EF0F7EA751944E3BB0B8,
+				97B4A3CFCAEE57D6E6F67C49,
+				8828A599AF537AC7F9FDD30D,
+				0E56CC462A7FE0CB429B9337,
+				75765D88FD7F719998267802,
+				E9989ACADFC5F52C216985F5,
+				A9D9F8200F7BDC87B5F0AB6F,
+				72EF133C26EC239E25C9A83F,
+				1DAD2C38D036C898F1394D1C,
+				E909EB4F87183EBE28301407,
+				B48ED7979140FC2505BD4C97,
+				A1FFFE55B26982A57FD79691,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		T66666666666666666666601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				T11111111111111111111101 /* ResaleAITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		ACA1835CB895349048303C52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		51E24EA39FEEAA02C77F367D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		1D7D97CCC8687026A310D635 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ResaleAI/ResaleAI.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ResaleAI/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = "macosx";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Debug;
+		};
+		DA88C1275E927B436F299E2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ResaleAI/ResaleAI.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ResaleAI/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = "macosx";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
+		T77777777777777777777702 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ResaleAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ResaleAI";
+			};
+			name = Debug;
+		};
+		T77777777777777777777703 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ResaleAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ResaleAI";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		66ADD4F643D842E27788B73D /* Build configuration list for PBXProject "ResaleAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ACA1835CB895349048303C52 /* Debug */,
+				51E24EA39FEEAA02C77F367D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D25ED0D5C344EB1BC636B9C3 /* Build configuration list for PBXNativeTarget "ResaleAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D7D97CCC8687026A310D635 /* Debug */,
+				DA88C1275E927B436F299E2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		T77777777777777777777701 /* Build configuration list for PBXNativeTarget "ResaleAITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				T77777777777777777777702 /* Debug */,
+				T77777777777777777777703 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = B25CF16007ABAFF9D21D5A6C /* Project object */;
+}

@@ -1,0 +1,32 @@
+# macOS & Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+
+# Secrets & certificates
+.env
+.env.*
+*.p12
+*.cer
+*.mobileprovision
+
+# Local databases & user exports
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.store
+*.store-shm
+*.store-wal
+*.csv
+
+# Release binaries
+release/*.dmg
+release/*.zip
+release/*.pkg
+
+# Ignore all JSON profiles by default; allow only the synthetic demo profile
+Profiles/*.json
+!Profiles/Demo_Profile.json
