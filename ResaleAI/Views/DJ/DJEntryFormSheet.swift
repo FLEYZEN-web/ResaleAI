@@ -11,6 +11,11 @@ import SwiftData
 struct DJEntryFormSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     var entryToEdit: DJEntry?
 
@@ -58,16 +63,16 @@ struct DJEntryFormSheet: View {
                     DatePicker("Дата и время", selection: $date)
                 }
 
-                Section("Финансы (₴)") {
-                    TextField("Гонорар / Доход (₴)", text: $feeString)
-                    TextField("Чаевые (₴)", text: $tipsString)
-                    TextField("Расходы на сет / дорогу (₴)", text: $expensesString)
+                Section("\(L10n.t(ru: "Финансы", uk: "Фінанси", en: "Finances", lang: lang)) (\(currency.symbol))") {
+                    TextField("\(L10n.t(ru: "Гонорар / Доход", uk: "Гонорар / Дохід", en: "Fee / Income", lang: lang)) (\(currency.symbol))", text: $feeString)
+                    TextField("\(L10n.t(ru: "Чаевые", uk: "Чайові", en: "Tips", lang: lang)) (\(currency.symbol))", text: $tipsString)
+                    TextField("\(L10n.t(ru: "Расходы на сет / дорогу", uk: "Витрати на сет / дорогу", en: "Expenses", lang: lang)) (\(currency.symbol))", text: $expensesString)
 
                     HStack {
                         Text("Чистая прибыль сета:")
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Text(Formatters.currencyString(netIncome))
+                        Text(Formatters.currencyString(netIncome, currency: currency))
                             .font(.system(.body, design: .rounded).weight(.bold))
                             .foregroundStyle(netIncome >= 0 ? .green : .red)
                     }
@@ -170,6 +175,7 @@ struct DJEntryFormSheet: View {
             try modelContext.save()
             dismiss()
         } catch {
+            modelContext.rollback()
             errorMessage = "Не удалось сохранить запись DJ: \(error.localizedDescription)"
         }
     }

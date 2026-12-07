@@ -23,18 +23,21 @@ struct MonthSummary: Identifiable {
     }
 }
 
-enum StatsPeriodFilter: String, CaseIterable, Identifiable {
-    case year2026 = "2026"
-    case year2025 = "2025"
-    case all = "ALL"
+enum StatsPeriodFilter: Hashable, Identifiable {
+    case year(Int)
+    case all
 
-    var id: String { rawValue }
+    var id: String {
+        switch self {
+        case .year(let y): return "\(y)"
+        case .all:         return "ALL"
+        }
+    }
 
     func label(lang: AppLanguage) -> String {
         switch self {
-        case .year2026: return "2026"
-        case .year2025: return "2025"
-        case .all:      return L10n.t(ru: "Все", uk: "Усі", en: "All", lang: lang)
+        case .year(let y): return "\(y)"
+        case .all:         return L10n.t(ru: "Все", uk: "Усі", en: "All", lang: lang)
         }
     }
 }
@@ -90,7 +93,7 @@ struct DashboardView: View {
     @Query private var waiterEntries: [WaiterEntry]
     @Query private var sideJobs: [SideJobEntry]
 
-    @State private var selectedPeriod: StatsPeriodFilter = .year2026
+    @State private var selectedPeriod: StatsPeriodFilter = .year(Calendar.current.component(.year, from: .now))
     @State private var selectedBottomTab: BottomTableTab = .monthly
     @State private var hoveredMonthID: String? = nil
     @State private var chartReveal: Double = 0.0
@@ -117,12 +120,23 @@ struct DashboardView: View {
         Color(red: 0.80, green: 0.56, blue: 0.24)
     ]
 
+    private var availablePeriods: [StatsPeriodFilter] {
+        let cal = Calendar.current
+        var years = Set<Int>([cal.component(.year, from: .now)])
+        for d in deals { years.insert(cal.component(.year, from: d.sellDate ?? d.buyDate)) }
+        for e in djEntries { years.insert(cal.component(.year, from: e.date)) }
+        for e in waiterEntries { years.insert(cal.component(.year, from: e.date)) }
+        for j in sideJobs { years.insert(cal.component(.year, from: j.date)) }
+        for c in customEntries { years.insert(cal.component(.year, from: c.date)) }
+        let sortedYears = years.sorted(by: >).prefix(4).map { StatsPeriodFilter.year($0) }
+        return sortedYears + [.all]
+    }
+
     private func matchesPeriod(_ date: Date) -> Bool {
         let year = Calendar.current.component(.year, from: date)
         switch selectedPeriod {
-        case .year2026: return year == 2026
-        case .year2025: return year == 2025
-        case .all:      return true
+        case .year(let target): return year == target
+        case .all:              return true
         }
     }
 
@@ -255,9 +269,8 @@ struct DashboardView: View {
 
         func matchesYear(_ year: Int) -> Bool {
             switch selectedPeriod {
-            case .year2026: return year == 2026
-            case .year2025: return year == 2025
-            case .all:      return true
+            case .year(let target): return year == target
+            case .all:              return true
             }
         }
 
@@ -622,7 +635,7 @@ struct DashboardView: View {
             Spacer()
 
             HStack(spacing: 4) {
-                ForEach(StatsPeriodFilter.allCases) { period in
+                ForEach(availablePeriods) { period in
                     let active = selectedPeriod == period
                     Button {
                         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {

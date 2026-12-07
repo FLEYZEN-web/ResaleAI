@@ -10,7 +10,12 @@ import SwiftData
 
 struct SideJobsView: View {
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
     @Query(sort: \SideJobEntry.date, order: .reverse) private var jobs: [SideJobEntry]
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     @State private var showingAddSheet = false
     @State private var editingJob: SideJobEntry?
@@ -34,9 +39,9 @@ struct SideJobsView: View {
                 HStack(spacing: 14) {
                     MetricCard(
                         title: "Доп. заработок",
-                        value: Formatters.currencyString(totalEarned),
+                        value: Formatters.currencyString(totalEarned, currency: currency),
                         symbol: "wrench.and.screwdriver",
-                        subtext: pendingPaymentTotal > 0 ? "Ожидает: \(Formatters.currencyString(pendingPaymentTotal))" : "Оплаченные задачи"
+                        subtext: pendingPaymentTotal > 0 ? "Ожидает: \(Formatters.currencyString(pendingPaymentTotal, currency: currency))" : "Оплаченные задачи"
                     )
                     MetricCard(
                         title: "Всего задач",
@@ -46,7 +51,7 @@ struct SideJobsView: View {
                     )
                     MetricCard(
                         title: "Средний чек",
-                        value: jobs.filter { $0.isPaid }.isEmpty ? "0 ₴" : Formatters.currencyString(totalEarned / Double(jobs.filter { $0.isPaid }.count)),
+                        value: jobs.filter { $0.isPaid }.isEmpty ? Formatters.currencyString(0, currency: currency) : Formatters.currencyString(totalEarned / Double(jobs.filter { $0.isPaid }.count), currency: currency),
                         symbol: "chart.line.uptrend.xyaxis",
                         subtext: "За оплаченную задачу"
                     )
@@ -104,6 +109,7 @@ struct SideJobsView: View {
                         do {
                             try modelContext.save()
                         } catch {
+                            modelContext.rollback()
                             errorMessage = "Не удалось удалить запись: \(error.localizedDescription)"
                         }
                     }
@@ -160,7 +166,7 @@ struct SideJobsView: View {
                                 do {
                                     try modelContext.save()
                                 } catch {
-                                    job.isPaid.toggle()
+                                    modelContext.rollback()
                                     errorMessage = "Не удалось сохранить статус оплаты: \(error.localizedDescription)"
                                 }
                             }
@@ -174,7 +180,7 @@ struct SideJobsView: View {
                         }
                         .buttonStyle(.plain)
                         .help(job.isPaid ? "Нажмите чтобы отметить как неоплачено" : "Нажмите чтобы отметить как оплачено")
-                        Text("• \(Formatters.shortDateString(job.date))")
+                        Text("• \(Formatters.shortDateString(job.date, language: lang))")
                             .font(.system(size: 12))
                             .foregroundStyle(Color.primary.opacity(0.45))
                     }
@@ -195,7 +201,7 @@ struct SideJobsView: View {
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 6) {
-                    Text(Formatters.currencyString(job.pay))
+                    Text(Formatters.currencyString(job.pay, currency: currency))
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
 
@@ -248,6 +254,11 @@ struct SideJobsView: View {
 struct SideJobFormSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     var jobToEdit: SideJobEntry?
 
@@ -269,8 +280,8 @@ struct SideJobFormSheet: View {
                     TextField("Время работы (напр. 14:00 - 16:00)", text: $workingHours)
                 }
 
-                Section("Оплата (₴)") {
-                    TextField("Сумма оплаты (₴)", text: $payString)
+                Section("\(L10n.t(ru: "Оплата", uk: "Оплата", en: "Payment", lang: lang)) (\(currency.symbol))") {
+                    TextField("\(L10n.t(ru: "Сумма оплаты", uk: "Сума оплати", en: "Amount", lang: lang)) (\(currency.symbol))", text: $payString)
                 }
 
                 Section("Заметки") {
@@ -344,6 +355,7 @@ struct SideJobFormSheet: View {
             try modelContext.save()
             dismiss()
         } catch {
+            modelContext.rollback()
             errorMessage = "Не удалось сохранить подработку: \(error.localizedDescription)"
         }
     }

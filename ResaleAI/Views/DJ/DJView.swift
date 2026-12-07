@@ -10,7 +10,12 @@ import SwiftData
 
 struct DJView: View {
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
     @Query(sort: \DJEntry.date, order: .reverse) private var entries: [DJEntry]
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     @State private var showingAddSheet = false
     @State private var editingEntry: DJEntry?
@@ -51,13 +56,13 @@ struct DJView: View {
                 HStack(spacing: 14) {
                     MetricCard(
                         title: "Доход с сетов",
-                        value: Formatters.currencyString(totalEarned),
+                        value: Formatters.currencyString(totalEarned, currency: currency),
                         symbol: "sparkles",
                         subtext: "Оплата + Чай"
                     )
                     MetricCard(
                         title: "Чаевые",
-                        value: Formatters.currencyString(totalTips),
+                        value: Formatters.currencyString(totalTips, currency: currency),
                         symbol: "banknote",
                         subtext: "Зафиксировано от гостей"
                     )
@@ -147,6 +152,7 @@ struct DJView: View {
                         do {
                             try modelContext.save()
                         } catch {
+                            modelContext.rollback()
                             errorMessage = "Не удалось удалить запись: \(error.localizedDescription)"
                         }
                     }
@@ -211,7 +217,7 @@ struct DJView: View {
                     }
 
                     HStack(spacing: 8) {
-                        Text(Formatters.shortDateString(entry.date))
+                        Text(Formatters.shortDateString(entry.date, language: lang))
                             .font(.system(size: 11, weight: .medium))
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)
@@ -228,7 +234,7 @@ struct DJView: View {
                             .foregroundStyle(Color.primary.opacity(0.55))
 
                         if entry.tips > 0 {
-                            Text("• Чай: +\(Formatters.currencyString(entry.tips))")
+                            Text("• Чай: +\(Formatters.currencyString(entry.tips, currency: currency))")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(.primary)
                         }
@@ -245,7 +251,7 @@ struct DJView: View {
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 6) {
-                    Text(Formatters.currencyString(entry.netIncome))
+                    Text(Formatters.currencyString(entry.netIncome, currency: currency))
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
 

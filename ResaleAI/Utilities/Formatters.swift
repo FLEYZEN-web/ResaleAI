@@ -9,12 +9,14 @@ import Foundation
 
 enum Formatters {
 
-    /// Grouping decimal formatter, e.g. "32 500"
+    /// Grouping decimal formatter, e.g. "32 500" (pinned to en_US_POSIX so 4-digit numbers always group consistently)
     static let currency: NumberFormatter = {
         let f = NumberFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
         f.numberStyle = .decimal
+        f.usesGroupingSeparator = true
         f.groupingSeparator = " "
-        f.minimumGroupingDigits = 1
+        f.groupingSize = 3
         f.maximumFractionDigits = 0
         f.minimumFractionDigits = 0
         return f

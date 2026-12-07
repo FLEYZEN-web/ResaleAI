@@ -28,7 +28,7 @@ xcodebuild analyze -project ResaleAI.xcodeproj -scheme ResaleAI -configuration D
 
 ## Pull Request Checklist
 
-- Never commit personal profiles or real financial data. `.gitignore` ignores every `Profiles/*.json` file except `Profiles/Demo_Profile.json`.
+- Never commit personal profiles or real financial data (`.gitignore` excludes `Profiles/FLEYZEN_*.json` and `Profiles/*Personal*.json`).
 - Add or update tests in `ResaleAITests/ResaleAITests.swift` when modifying calculations, JSON/CSV transfer, or localization.
 - Keep `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` synchronized as the single source of truth.
 - Ensure macOS CI (`.github/workflows/ci.yml`) passes cleanly.

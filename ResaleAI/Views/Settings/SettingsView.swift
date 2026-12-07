@@ -301,6 +301,7 @@ struct SettingsView: View {
             try modelContext.save()
             showStatus(L10n.t(ru: "База очищена — приложение готово к новому профилю", uk: "Базу очищено — застосунок готовий до нового профілю", en: "Database cleared — ready for a fresh profile", lang: lang), isError: false)
         } catch {
+            modelContext.rollback()
             showStatus("Reset error: \(error.localizedDescription)", isError: true)
         }
     }
@@ -377,7 +378,7 @@ struct SettingsView: View {
                 ].joined(separator: ","))
             }
 
-            try lines.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+            try (ProfileTransferService.utf8BOM + lines.joined(separator: "\n")).write(to: url, atomically: true, encoding: .utf8)
             showStatus("\(L10n.t(ru: "CSV сохранён", uk: "CSV збережено", en: "CSV saved", lang: lang)): \(url.lastPathComponent)", isError: false)
         } catch {
             showStatus("CSV error: \(error.localizedDescription)", isError: true)
@@ -691,6 +692,7 @@ struct SettingsView: View {
                 lang: lang
             ), isError: false)
         } catch {
+            modelContext.rollback()
             showStatus("Import error: \(error.localizedDescription)", isError: true)
         }
     }

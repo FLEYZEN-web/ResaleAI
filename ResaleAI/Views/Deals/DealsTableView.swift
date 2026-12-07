@@ -61,7 +61,12 @@ private enum SortOption: String, CaseIterable, Identifiable {
 
 struct DealsTableView: View {
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
     @Query private var allDeals: [Deal]
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     @State private var searchText = ""
     @State private var statusFilter: StatusFilter = .all
@@ -94,7 +99,7 @@ struct DealsTableView: View {
             get: { dealPendingSaleConfirmation != nil },
             set: { if !$0 { dealPendingSaleConfirmation = nil } }
         )) {
-            TextField("Цена продажи, ₴", text: $quickSalePriceText)
+            TextField("\(L10n.t(ru: "Цена продажи", uk: "Ціна продажу", en: "Sale price", lang: lang)), \(currency.symbol)", text: $quickSalePriceText)
             Button("Отмена", role: .cancel) {
                 dealPendingSaleConfirmation = nil
             }
@@ -135,7 +140,7 @@ struct DealsTableView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Реестр сделок")
+                Text(L10n.t(ru: "Реестр сделок", uk: "Реєстр угод", en: "Deals Registry", lang: lang))
                     .font(.system(size: 26, weight: .bold, design: .rounded))
                 Text("\(filteredDeals.count) из \(allDeals.count) сделок")
                     .font(.system(size: 13))
@@ -145,7 +150,7 @@ struct DealsTableView: View {
             Button {
                 isPresentingNewDeal = true
             } label: {
-                Label("Новая сделка", systemImage: "plus")
+                Label(L10n.t(ru: "Новая сделка", uk: "Нова угода", en: "New Deal", lang: lang), systemImage: "plus")
                     .font(.system(size: 13, weight: .semibold))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 9)
@@ -213,7 +218,8 @@ struct DealsTableView: View {
                             .lineLimit(1)
                         HStack(spacing: 6) {
                             if !deal.batteryHealth.isEmpty {
-                                Text("АКБ: \(deal.batteryHealth)%")
+                                let cleanBattery = deal.batteryHealth.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "%"))
+                                Text("\(L10n.t(ru: "АКБ", uk: "АКБ", en: "Bat", lang: lang)): \(cleanBattery)%")
                                     .font(.system(size: 10, weight: .semibold))
                                     .foregroundStyle(.green)
                             }
@@ -253,14 +259,14 @@ struct DealsTableView: View {
                 .width(min: 95, ideal: 110)
 
                 TableColumn("Закупка") { deal in
-                    Text(Formatters.currencyString(deal.buyPrice))
+                    Text(Formatters.currencyString(deal.buyPrice, currency: currency))
                         .font(.system(size: 12, design: .rounded))
                         .contextMenu { contextMenu(for: deal) }
                 }
                 .width(min: 85, ideal: 95)
 
                 TableColumn("Продажа") { deal in
-                    Text(deal.isSold ? Formatters.currencyString(deal.sellPrice) : "—")
+                    Text(deal.isSold ? Formatters.currencyString(deal.sellPrice, currency: currency) : "—")
                         .font(.system(size: 12, design: .rounded))
                         .foregroundStyle(deal.isSold ? .primary : .secondary)
                         .contextMenu { contextMenu(for: deal) }
@@ -268,7 +274,7 @@ struct DealsTableView: View {
                 .width(min: 85, ideal: 95)
 
                 TableColumn("Себестоимость") { deal in
-                    Text(Formatters.currencyString(deal.totalCost))
+                    Text(Formatters.currencyString(deal.totalCost, currency: currency))
                         .font(.system(size: 12, design: .rounded))
                         .foregroundStyle(.secondary)
                         .contextMenu { contextMenu(for: deal) }
@@ -276,7 +282,7 @@ struct DealsTableView: View {
                 .width(min: 95, ideal: 110)
 
                 TableColumn("Чистый профит") { deal in
-                    Text(deal.isSold ? Formatters.signedCurrencyString(deal.netProfit) : "—")
+                    Text(deal.isSold ? Formatters.signedCurrencyString(deal.netProfit, currency: currency) : "—")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundStyle(deal.isSold ? (deal.netProfit >= 0 ? Color.green : Color.red) : .secondary)
                         .contextMenu { contextMenu(for: deal) }
@@ -351,6 +357,7 @@ struct DealsTableView: View {
         do {
             try modelContext.save()
         } catch {
+            modelContext.rollback()
             errorMessage = "Не удалось сохранить продажу: \(error.localizedDescription)"
         }
         dealPendingSaleConfirmation = nil
@@ -378,6 +385,7 @@ struct DealsTableView: View {
         do {
             try modelContext.save()
         } catch {
+            modelContext.rollback()
             errorMessage = "Не удалось дублировать сделку: \(error.localizedDescription)"
         }
     }
@@ -387,6 +395,7 @@ struct DealsTableView: View {
         do {
             try modelContext.save()
         } catch {
+            modelContext.rollback()
             errorMessage = "Не удалось удалить сделку: \(error.localizedDescription)"
         }
     }

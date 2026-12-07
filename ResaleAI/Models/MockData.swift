@@ -2,8 +2,9 @@
 //  MockData.swift
 //  ResaleAI
 //
-//  Empty seed and preview data container.
-//  Users can import profiles through Settings -> Import Profile.
+//  Clean empty seed & preview data container.
+//  Personal data has been exported to Profiles/FLEYZEN_Profile.json
+//  and can be imported anytime via Настройки → Импорт профиля.
 //
 
 import Foundation

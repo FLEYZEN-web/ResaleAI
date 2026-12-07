@@ -142,6 +142,9 @@ final class ResaleAITests: XCTestCase {
 
         // Formula injection prefixes neutralized with leading apostrophe in text cells
         XCTAssertEqual(ProfileTransferService.csvEscape("=SUM(A1:A5)"), "'=SUM(A1:A5)")
+        XCTAssertEqual(ProfileTransferService.csvEscape(" =SUM(A1:A5)"), "' =SUM(A1:A5)")
+        XCTAssertEqual(ProfileTransferService.csvEscape("  +1+1"), "'  +1+1")
+        XCTAssertEqual(ProfileTransferService.utf8BOM, "\u{FEFF}")
         XCTAssertEqual(ProfileTransferService.csvEscape("+cmd|' /C calc'!A0"), "'+cmd|' /C calc'!A0")
         XCTAssertEqual(ProfileTransferService.csvEscape("-2+3"), "'-2+3")
         XCTAssertEqual(ProfileTransferService.csvEscape("@SUM(1,2)"), "\"'@SUM(1,2)\"")

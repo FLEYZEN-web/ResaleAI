@@ -141,8 +141,11 @@ struct AnimatedFormattedStringText: View {
 
     private static let intGroupingFormatter: NumberFormatter = {
         let nf = NumberFormatter()
+        nf.locale = Locale(identifier: "en_US_POSIX")
         nf.numberStyle = .decimal
+        nf.usesGroupingSeparator = true
         nf.groupingSeparator = " "
+        nf.groupingSize = 3
         nf.minimumFractionDigits = 0
         nf.maximumFractionDigits = 0
         return nf
@@ -227,8 +230,11 @@ struct AnimatedFormattedStringText: View {
                     formattedNum = Self.intGroupingFormatter.string(from: NSNumber(value: round(current))) ?? "\(Int(round(current)))"
                 } else if p.usesGrouping {
                     let nf = NumberFormatter()
+                    nf.locale = Locale(identifier: "en_US_POSIX")
                     nf.numberStyle = .decimal
+                    nf.usesGroupingSeparator = true
                     nf.groupingSeparator = " "
+                    nf.groupingSize = 3
                     nf.minimumFractionDigits = p.decimals
                     nf.maximumFractionDigits = p.decimals
                     formattedNum = nf.string(from: NSNumber(value: current)) ?? String(format: "%.\(p.decimals)f", current)

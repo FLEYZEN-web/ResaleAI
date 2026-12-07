@@ -139,10 +139,18 @@ enum ProfileTransferService {
         return String(format: "%.2f", value)
     }
 
-    /// RFC 4180 CSV escaping for text cells with spreadsheet formula-injection neutralization.
+    /// UTF-8 BOM prefix so Microsoft Excel renders Cyrillic characters properly.
+    static let utf8BOM = "\u{FEFF}"
+
+    /// RFC 4180 CSV escaping for text cells with spreadsheet formula-injection neutralization
+    /// (including leading whitespace before formula trigger characters).
     static func csvEscape(_ raw: String) -> String {
         var value = raw
-        if let first = value.first, ["=", "+", "-", "@", "\t", "\r"].contains(first) {
+        let triggers: Set<Character> = ["=", "+", "-", "@", "\t", "\r"]
+        let firstChar = value.first
+        let firstNonSpace = value.drop(while: { $0 == " " || $0 == "\t" || $0 == "\r" || $0 == "\n" }).first
+        if (firstChar.map { triggers.contains($0) } ?? false) ||
+           (firstNonSpace.map { triggers.contains($0) } ?? false) {
             value = "'" + value
         }
         let escaped = value.replacingOccurrences(of: "\"", with: "\"\"")

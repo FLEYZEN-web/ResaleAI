@@ -15,6 +15,8 @@ import SwiftData
 struct CustomStreamView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
     let stream: IncomeStream
 
     @Query(sort: \CustomIncomeEntry.date, order: .reverse)
@@ -27,6 +29,8 @@ struct CustomStreamView: View {
     @State private var saveErrorMessage: String? = nil
 
     private var isDark: Bool { colorScheme == .dark }
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     private var entries: [CustomIncomeEntry] {
         allEntries.filter { $0.streamID == stream.id }
@@ -64,21 +68,21 @@ struct CustomStreamView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)], spacing: 16) {
                     MetricCard(
                         title: "Всего заработано",
-                        value: Formatters.currencyString(totalPaidIncome),
+                        value: Formatters.currencyString(totalPaidIncome, currency: currency),
                         subtitle: "Оплаченных записей: \(entries.filter(\.isPaid).count)",
                         symbol: stream.icon,
                         trendIsPositive: true
                     )
                     MetricCard(
                         title: "Средний доход",
-                        value: Formatters.currencyString(averageIncome),
+                        value: Formatters.currencyString(averageIncome, currency: currency),
                         subtitle: "За одну запись",
                         symbol: "chart.bar",
                         trendIsPositive: true
                     )
                     MetricCard(
                         title: "Ожидается оплата",
-                        value: Formatters.currencyString(pendingIncome),
+                        value: Formatters.currencyString(pendingIncome, currency: currency),
                         subtitle: "Не оплачено: \(entries.filter { !$0.isPaid }.count)",
                         symbol: "clock",
                         trendIsPositive: pendingIncome == 0
@@ -145,7 +149,7 @@ struct CustomStreamView: View {
                                             }
                                         }
                                         HStack(spacing: 8) {
-                                            Text(Formatters.shortDateString(entry.date))
+                                            Text(Formatters.shortDateString(entry.date, language: lang))
                                             if !entry.clientOrVenue.isEmpty {
                                                 Text("• \(entry.clientOrVenue)")
                                             }
@@ -164,7 +168,7 @@ struct CustomStreamView: View {
                                     Spacer()
 
                                     VStack(alignment: .trailing, spacing: 2) {
-                                        Text(Formatters.currencyString(entry.netIncome))
+                                        Text(Formatters.currencyString(entry.netIncome, currency: currency))
                                             .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                                             .monospacedDigit()
                                             .foregroundStyle(entry.isPaid ? DesignTokens.primaryText(isDark: isDark) : DesignTokens.warning(isDark: isDark))
@@ -288,6 +292,11 @@ struct CustomStreamView: View {
 struct CustomIncomeEntryFormSheet: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     let streamID: UUID
     let entry: CustomIncomeEntry?
@@ -317,9 +326,9 @@ struct CustomIncomeEntryFormSheet: View {
                 TextField("Название", text: $title)
                 TextField("Клиент / Локация", text: $clientOrVenue)
                 DatePicker("Дата", selection: $date, displayedComponents: .date)
-                TextField("Основная сумма (₴)", text: $amountText)
-                TextField("Чаевые / Бонус (₴)", text: $tipsText)
-                TextField("Расходы (₴)", text: $expensesText)
+                TextField("\(L10n.t(ru: "Основная сумма", uk: "Основна сума", en: "Base amount", lang: lang)) (\(currency.symbol))", text: $amountText)
+                TextField("\(L10n.t(ru: "Чаевые / Бонус", uk: "Чайові / Бонус", en: "Tips / Bonus", lang: lang)) (\(currency.symbol))", text: $tipsText)
+                TextField("\(L10n.t(ru: "Расходы", uk: "Витрати", en: "Expenses", lang: lang)) (\(currency.symbol))", text: $expensesText)
                 TextField("Время / Часы (необязательно)", text: $workingHours)
                 Toggle("Оплачено", isOn: $isPaid)
                 TextField("Заметки", text: $notes)
@@ -333,7 +342,7 @@ struct CustomIncomeEntryFormSheet: View {
             }
 
             HStack {
-                Text("Чистый доход: \(Formatters.currencyString(netTotal))")
+                Text("Чистый доход: \(Formatters.currencyString(netTotal, currency: currency))")
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                 Spacer()
@@ -366,13 +375,26 @@ struct CustomIncomeEntryFormSheet: View {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
+        guard let validAmount = Formatters.parseNonNegativeDouble(amountText),
+              let validTips = Formatters.parseNonNegativeDouble(tipsText),
+              let validExpenses = Formatters.parseNonNegativeDouble(expensesText) else {
+            saveErrorMessage = L10n.t(
+                ru: "Проверьте числовые поля: суммы должны быть корректными неотрицательными числами в пределах лимита.",
+                uk: "Перевірте числові поля: суми мають бути коректними невід'ємними числами в межах ліміту.",
+                en: "Check numeric fields: amounts must be valid non-negative numbers within limits.",
+                lang: lang
+            )
+            return
+        }
+        saveErrorMessage = nil
+
         if let e = entry {
             e.title = trimmed
             e.clientOrVenue = clientOrVenue.trimmingCharacters(in: .whitespacesAndNewlines)
             e.date = date
-            e.amount = parsedAmount
-            e.tipsOrBonus = parsedTips
-            e.expenses = parsedExpenses
+            e.amount = validAmount
+            e.tipsOrBonus = validTips
+            e.expenses = validExpenses
             e.workingHours = workingHours.trimmingCharacters(in: .whitespacesAndNewlines)
             e.isPaid = isPaid
             e.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -382,9 +404,9 @@ struct CustomIncomeEntryFormSheet: View {
                 date: date,
                 title: trimmed,
                 clientOrVenue: clientOrVenue.trimmingCharacters(in: .whitespacesAndNewlines),
-                amount: parsedAmount,
-                tipsOrBonus: parsedTips,
-                expenses: parsedExpenses,
+                amount: validAmount,
+                tipsOrBonus: validTips,
+                expenses: validExpenses,
                 workingHours: workingHours.trimmingCharacters(in: .whitespacesAndNewlines),
                 isPaid: isPaid,
                 notes: notes.trimmingCharacters(in: .whitespacesAndNewlines)

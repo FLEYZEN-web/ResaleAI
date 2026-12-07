@@ -10,7 +10,12 @@ import SwiftData
 
 struct WaiterView: View {
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
     @Query(sort: \WaiterEntry.date, order: .reverse) private var shifts: [WaiterEntry]
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     @State private var showingAddSheet = false
     @State private var editingShift: WaiterEntry?
@@ -44,13 +49,13 @@ struct WaiterView: View {
                 HStack(spacing: 14) {
                     MetricCard(
                         title: "Общий заработок",
-                        value: Formatters.currencyString(totalEarnings),
+                        value: Formatters.currencyString(totalEarnings, currency: currency),
                         symbol: "tray.fill",
                         subtext: "Ставка + Чай + Премии"
                     )
                     MetricCard(
                         title: "Чаевые",
-                        value: Formatters.currencyString(totalTips),
+                        value: Formatters.currencyString(totalTips, currency: currency),
                         symbol: "banknote",
                         subtext: "Зафиксированный чай"
                     )
@@ -58,18 +63,17 @@ struct WaiterView: View {
                         title: "Смен отработано",
                         value: "\(filteredShifts.count)",
                         symbol: "calendar.badge.checkmark",
-                        subtext: "Ставка 1100 ₴ / смена"
+                        subtext: L10n.t(ru: "За выбранный период", uk: "За обраний період", en: "Selected period", lang: lang)
                     )
                 }
 
                 // Month Filter & Actions
                 HStack(spacing: 12) {
-                    Picker("Месяц", selection: $selectedMonth) {
-                        Text("Все месяцы").tag(nil as Int?)
-                        Text("Травень (05)").tag(5 as Int?)
-                        Text("Червень (06)").tag(6 as Int?)
-                        Text("Липень (07)").tag(7 as Int?)
-                        Text("Серпень (08)").tag(8 as Int?)
+                    Picker(L10n.t(ru: "Месяц", uk: "Місяць", en: "Month", lang: lang), selection: $selectedMonth) {
+                        Text(L10n.t(ru: "Все месяцы", uk: "Усі місяці", en: "All months", lang: lang)).tag(nil as Int?)
+                        ForEach(1...12, id: \.self) { month in
+                            Text("\(lang.fullMonth(month)) (\(String(format: "%02d", month)))").tag(month as Int?)
+                        }
                     }
                     .pickerStyle(.menu)
                     .frame(width: 170)
@@ -125,6 +129,7 @@ struct WaiterView: View {
                         do {
                             try modelContext.save()
                         } catch {
+                            modelContext.rollback()
                             errorMessage = "Не удалось удалить смену: \(error.localizedDescription)"
                         }
                     }
@@ -172,7 +177,7 @@ struct WaiterView: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
-                        Text(Formatters.shortDateString(shift.date))
+                        Text(Formatters.shortDateString(shift.date, language: lang))
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
                             .foregroundStyle(.primary)
                         GlassBadge(
@@ -189,18 +194,18 @@ struct WaiterView: View {
                     }
 
                     HStack(spacing: 10) {
-                        Text("Ставка: \(Formatters.currencyString(shift.shiftBasePay))")
+                        Text("Ставка: \(Formatters.currencyString(shift.shiftBasePay, currency: currency))")
                             .font(.system(size: 11))
                             .foregroundStyle(Color.primary.opacity(0.55))
 
                         if shift.tips > 0 {
-                            Text("Чай: +\(Formatters.currencyString(shift.tips))")
+                            Text("Чай: +\(Formatters.currencyString(shift.tips, currency: currency))")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(.primary)
                         }
 
                         if shift.bonus > 0 {
-                            Text("Премия: +\(Formatters.currencyString(shift.bonus))")
+                            Text("Премия: +\(Formatters.currencyString(shift.bonus, currency: currency))")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(Color.primary.opacity(0.85))
                         }
@@ -216,7 +221,7 @@ struct WaiterView: View {
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 6) {
-                    Text(Formatters.currencyString(shift.totalEarnings))
+                    Text(Formatters.currencyString(shift.totalEarnings, currency: currency))
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
 
@@ -269,6 +274,11 @@ struct WaiterView: View {
 struct WaiterEntryFormSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     var shiftToEdit: WaiterEntry?
 
@@ -299,17 +309,17 @@ struct WaiterEntryFormSheet: View {
                     TextField("Заведение / Банкет", text: $venue)
                 }
 
-                Section("Оплата и чаевые (₴)") {
-                    TextField("Ставка за смену (₴)", text: $shiftBasePayString)
-                    TextField("Чаевые (₴)", text: $tipsString)
-                    TextField("Премия (₴)", text: $bonusString)
+                Section("\(L10n.t(ru: "Оплата и чаевые", uk: "Оплата та чайові", en: "Pay & Tips", lang: lang)) (\(currency.symbol))") {
+                    TextField("\(L10n.t(ru: "Ставка за смену", uk: "Ставка за зміну", en: "Shift base pay", lang: lang)) (\(currency.symbol))", text: $shiftBasePayString)
+                    TextField("\(L10n.t(ru: "Чаевые", uk: "Чайові", en: "Tips", lang: lang)) (\(currency.symbol))", text: $tipsString)
+                    TextField("\(L10n.t(ru: "Премия", uk: "Премія", en: "Bonus", lang: lang)) (\(currency.symbol))", text: $bonusString)
                     TextField("Общий фиксированный итог (если отличается)", text: $totalReportedString)
 
                     HStack {
                         Text("Итоговый заработок:")
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Text(Formatters.currencyString(totalCalc))
+                        Text(Formatters.currencyString(totalCalc, currency: currency))
                             .font(.system(.body, design: .rounded).weight(.bold))
                             .foregroundStyle(.primary)
                     }
@@ -394,6 +404,7 @@ struct WaiterEntryFormSheet: View {
             try modelContext.save()
             dismiss()
         } catch {
+            modelContext.rollback()
             errorMessage = "Не удалось сохранить смену: \(error.localizedDescription)"
         }
     }

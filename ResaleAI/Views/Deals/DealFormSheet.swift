@@ -12,6 +12,11 @@ import SwiftData
 struct DealFormSheet: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
+    @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+
+    private var currency: AppCurrency { AppCurrency(rawValue: currencyRaw) ?? .uah }
+    private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     /// Pass nil to create a new deal, or an existing Deal to edit it.
     let deal: Deal?
@@ -154,17 +159,17 @@ struct DealFormSheet: View {
                 sectionTitle("Финансы", symbol: "banknote.fill")
 
                 HStack(spacing: 14) {
-                    labeledField("Цена закупки, ₴") {
+                    labeledField("\(L10n.t(ru: "Цена закупки", uk: "Ціна закупівлі", en: "Buy price", lang: lang)), \(currency.symbol)") {
                         TextField("0", text: $buyPriceText)
                             .textFieldStyle(.plain)
                     }
-                    labeledField("Доставка, ₴") {
+                    labeledField("\(L10n.t(ru: "Доставка", uk: "Доставка", en: "Delivery", lang: lang)), \(currency.symbol)") {
                         TextField("0", text: $deliveryCostText)
                             .textFieldStyle(.plain)
                     }
                 }
                 HStack(spacing: 14) {
-                    labeledField("Ремонт / запчасти, ₴") {
+                    labeledField("\(L10n.t(ru: "Ремонт / запчасти", uk: "Ремонт / запчастини", en: "Repair / parts", lang: lang)), \(currency.symbol)") {
                         TextField("0", text: $repairCostText)
                             .textFieldStyle(.plain)
                     }
@@ -194,7 +199,7 @@ struct DealFormSheet: View {
 
                 if status == .sold {
                     HStack(spacing: 14) {
-                        labeledField("Цена продажи, ₴") {
+                        labeledField("\(L10n.t(ru: "Цена продажи", uk: "Ціна продажу", en: "Sale price", lang: lang)), \(currency.symbol)") {
                             TextField("0", text: $sellPriceText)
                                 .textFieldStyle(.plain)
                         }
@@ -236,9 +241,9 @@ struct DealFormSheet: View {
 
     private var liveCalculator: some View {
         HStack(spacing: 0) {
-            calcColumn(title: "Себестоимость", value: Formatters.currencyString(liveTotalCost), color: .blue)
+            calcColumn(title: "Себестоимость", value: Formatters.currencyString(liveTotalCost, currency: currency), color: .blue)
             Divider().frame(height: 34).overlay(Color.primary.opacity(0.1))
-            calcColumn(title: "Профит", value: Formatters.signedCurrencyString(liveNetProfit), color: liveNetProfit >= 0 ? .green : .red)
+            calcColumn(title: "Профит", value: Formatters.signedCurrencyString(liveNetProfit, currency: currency), color: liveNetProfit >= 0 ? .green : .red)
             Divider().frame(height: 34).overlay(Color.primary.opacity(0.1))
             calcColumn(title: "ROI", value: Formatters.percentString(liveROI, fractionDigits: 1), color: liveROI >= 0 ? .green : .red)
         }
@@ -357,7 +362,7 @@ struct DealFormSheet: View {
             deal.buyPrice = parsedBuy
             deal.deliveryCost = parsedDelivery
             deal.repairCost = parsedRepair
-            deal.sellPrice = status == .sold ? parsedSell : deal.sellPrice
+            deal.sellPrice = status == .sold ? parsedSell : 0
             deal.status = status
             deal.buyDate = buyDate
             deal.sellDate = status == .sold ? sellDate : nil
@@ -385,6 +390,7 @@ struct DealFormSheet: View {
             try modelContext.save()
             dismiss()
         } catch {
+            modelContext.rollback()
             validationError = "Не удалось сохранить сделку: \(error.localizedDescription)"
         }
     }

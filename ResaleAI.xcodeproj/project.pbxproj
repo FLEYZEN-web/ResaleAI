@@ -28,11 +28,8 @@
 		8828A599AF537AC7F9FDD30D /* GlassBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8A43FD0865941456E4B12E /* GlassBadge.swift */; };
 		0E56CC462A7FE0CB429B9337 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FFA1B69647CCF313F4BBBB /* GlassCard.swift */; };
 		75765D88FD7F719998267802 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0382DB39033D3421A4467D1D /* ContentView.swift */; };
-		E9989ACADFC5F52C216985F5 /* CategoryDonutChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FA02F7FA60FDE436629A0DE /* CategoryDonutChart.swift */; };
 		A9D9F8200F7BDC87B5F0AB6F /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3E294A8898027CC6CE4217 /* DashboardView.swift */; };
 		72EF133C26EC239E25C9A83F /* MetricCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F137248A53AA6C5F660484 /* MetricCard.swift */; };
-		1DAD2C38D036C898F1394D1C /* ProfitBarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635C4094784BFA0B104CC038 /* ProfitBarChart.swift */; };
-		E909EB4F87183EBE28301407 /* QuickTurnoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633392CBD0CD09C274D5ADBE /* QuickTurnoverView.swift */; };
 		B48ED7979140FC2505BD4C97 /* DealFormSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF4B79286F3D8E07F336FF2 /* DealFormSheet.swift */; };
 		A1FFFE55B26982A57FD79691 /* DealsTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B858761724DE827229C128 /* DealsTableView.swift */; };
 		BCDEA934D2501353B4C4CE9F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
@@ -79,11 +76,8 @@
 		8F8A43FD0865941456E4B12E /* GlassBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassBadge.swift; sourceTree = "<group>"; };
 		36FFA1B69647CCF313F4BBBB /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
 		0382DB39033D3421A4467D1D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		9FA02F7FA60FDE436629A0DE /* CategoryDonutChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDonutChart.swift; sourceTree = "<group>"; };
 		7F3E294A8898027CC6CE4217 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		71F137248A53AA6C5F660484 /* MetricCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCard.swift; sourceTree = "<group>"; };
-		635C4094784BFA0B104CC038 /* ProfitBarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfitBarChart.swift; sourceTree = "<group>"; };
-		633392CBD0CD09C274D5ADBE /* QuickTurnoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickTurnoverView.swift; sourceTree = "<group>"; };
 		3CF4B79286F3D8E07F336FF2 /* DealFormSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealFormSheet.swift; sourceTree = "<group>"; };
 		C2B858761724DE827229C128 /* DealsTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealsTableView.swift; sourceTree = "<group>"; };
 		CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -218,11 +212,8 @@
 		E75C0BB6E100A0671F06FC26 /* Dashboard */ = {
 			isa = PBXGroup;
 			children = (
-				9FA02F7FA60FDE436629A0DE,
 				7F3E294A8898027CC6CE4217,
 				71F137248A53AA6C5F660484,
-				635C4094784BFA0B104CC038,
-				633392CBD0CD09C274D5ADBE,
 			);
 			path = Dashboard;
 			sourceTree = "<group>";
@@ -361,11 +352,8 @@
 				8828A599AF537AC7F9FDD30D,
 				0E56CC462A7FE0CB429B9337,
 				75765D88FD7F719998267802,
-				E9989ACADFC5F52C216985F5,
 				A9D9F8200F7BDC87B5F0AB6F,
 				72EF133C26EC239E25C9A83F,
-				1DAD2C38D036C898F1394D1C,
-				E909EB4F87183EBE28301407,
 				B48ED7979140FC2505BD4C97,
 				A1FFFE55B26982A57FD79691,
 			);
