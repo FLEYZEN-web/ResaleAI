@@ -19,12 +19,15 @@ struct SettingsView: View {
     @AppStorage("monthlyGoal") private var monthlyGoal: Double = 50000
     @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
     @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+    @AppStorage(AppPreferences.usdRateKey) private var usdRate: Double = AppPreferences.defaultUsdRate
 
     @State private var goalText: String = ""
+    @State private var usdRateText: String = ""
 
     @Query private var deals: [Deal]
     @Query(sort: \IncomeStream.sortOrder) private var streams: [IncomeStream]
     @Query private var customEntries: [CustomIncomeEntry]
+    @Query private var itEntries: [ITProjectEntry]
     @Query private var djEntries: [DJEntry]
     @Query private var waiterEntries: [WaiterEntry]
     @Query private var sideJobs: [SideJobEntry]
@@ -189,6 +192,34 @@ struct SettingsView: View {
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(DesignTokens.secondaryText(isDark: isDark))
                         }
+
+                        if currency != .usd {
+                            Divider().overlay(Color.primary.opacity(0.08))
+
+                            HStack {
+                                Image(systemName: "dollarsign.arrow.circlepath")
+                                    .font(.system(size: 14))
+                                    .frame(width: 20)
+                                    .foregroundStyle(DesignTokens.secondaryText(isDark: isDark))
+                                Text(L10n.t(ru: "Курс USD (для IT и сводки)", uk: "Курс USD (для IT та зведення)", en: "USD Rate (IT & Summary)", lang: lang))
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(DesignTokens.primaryText(isDark: isDark))
+                                Spacer()
+                                TextField("45.21", text: $usdRateText)
+                                    .textFieldStyle(.roundedBorder)
+                                    .frame(width: 96)
+                                    .font(.system(size: 12.5))
+                                    .onAppear { usdRateText = Formatters.editableNumberString(usdRate) }
+                                    .onChange(of: usdRateText) { _, newValue in
+                                        if let val = Formatters.parseNonNegativeDouble(newValue, allowEmpty: false), val > 0 {
+                                            usdRate = val
+                                        }
+                                    }
+                                Text(currency.symbol)
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(DesignTokens.secondaryText(isDark: isDark))
+                            }
+                        }
                     }
                 }
 
@@ -221,7 +252,7 @@ struct SettingsView: View {
                             VStack(alignment: .trailing, spacing: 4) {
                                 Text("\(L10n.t(ru: "Сделок Resale", uk: "Угод Resale", en: "Resale Deals", lang: lang)): \(deals.count)")
                                 Text("\(L10n.t(ru: "Источников дохода", uk: "Джерел доходу", en: "Income Streams", lang: lang)): \(streams.count)")
-                                Text("\(L10n.t(ru: "Записей в источниках", uk: "Записів у джерелах", en: "Stream Entries", lang: lang)): \(djEntries.count + waiterEntries.count + sideJobs.count + customEntries.count)")
+                                Text("\(L10n.t(ru: "Записей в источниках", uk: "Записів у джерелах", en: "Stream Entries", lang: lang)): \(itEntries.count + djEntries.count + waiterEntries.count + sideJobs.count + customEntries.count)")
                             }
                             .font(.system(size: 11.5))
                             .monospacedDigit()
@@ -294,6 +325,7 @@ struct SettingsView: View {
         for d in deals { modelContext.delete(d) }
         for s in streams { modelContext.delete(s) }
         for c in customEntries { modelContext.delete(c) }
+        for it in itEntries { modelContext.delete(it) }
         for e in djEntries { modelContext.delete(e) }
         for w in waiterEntries { modelContext.delete(w) }
         for j in sideJobs { modelContext.delete(j) }
@@ -341,6 +373,18 @@ struct SettingsView: View {
                     ProfileTransferService.csvEscape(entry.title),
                     ProfileTransferService.csvEscape(dateStr),
                     try ProfileTransferService.csvNumber(entry.isPaid ? entry.netIncome : 0),
+                    ProfileTransferService.csvEscape(details)
+                ].joined(separator: ","))
+            }
+
+            for entry in itEntries {
+                let dateStr = Formatters.shortDateString(entry.billingDate, language: lang)
+                let details = "\(entry.status.rawValue) | \(entry.client) | \(entry.projectCurrency.rawValue) net \(Formatters.editableNumberString(entry.netIncomeInProjectCurrency)) | \(entry.taskAndStack)"
+                lines.append([
+                    ProfileTransferService.csvEscape("IT"),
+                    ProfileTransferService.csvEscape(entry.title),
+                    ProfileTransferService.csvEscape(dateStr),
+                    try ProfileTransferService.csvNumber(entry.netIncomeInBase(baseCurrency: currency)),
                     ProfileTransferService.csvEscape(details)
                 ].joined(separator: ","))
             }
@@ -396,7 +440,7 @@ struct SettingsView: View {
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
         let payload = BackupPayload(
-            schemaVersion: 3,
+            schemaVersion: 4,
             appVersion: AppVersion.shortVersion,
             exportedAt: Date(),
             incomeStreams: streams.map {
@@ -441,6 +485,25 @@ struct SettingsView: View {
                     workingHours: $0.workingHours,
                     isPaid: $0.isPaid,
                     notes: $0.notes
+                )
+            },
+            itEntries: itEntries.map {
+                BackupPayload.ITProjectDTO(
+                    id: $0.id,
+                    title: $0.title,
+                    client: $0.client,
+                    status: $0.statusRaw,
+                    currency: $0.currencyRaw,
+                    exchangeRate: $0.exchangeRate,
+                    contractPrice: $0.contractPrice,
+                    receivedAmount: $0.receivedAmount,
+                    expenses: $0.expenses,
+                    billingDate: $0.billingDate,
+                    startDate: $0.startDate,
+                    endDate: $0.endDate,
+                    manualDaysSpent: $0.manualDaysSpent,
+                    taskAndStack: $0.taskAndStack,
+                    paymentNotes: $0.paymentNotes
                 )
             },
             djEntries: djEntries.map {
@@ -515,6 +578,7 @@ struct SettingsView: View {
             var existingStreamTemplates = Set(streams.filter { $0.template != .custom }.map(\.template))
             var existingDealIDs = Set(deals.map(\.id))
             var existingCustomIDs = Set(customEntries.map(\.id))
+            var existingITIDs = Set(itEntries.map(\.id))
             var existingDJIDs = Set(djEntries.map(\.id))
             var existingWaiterIDs = Set(waiterEntries.map(\.id))
             var existingSideIDs = Set(sideJobs.map(\.id))
@@ -558,6 +622,12 @@ struct SettingsView: View {
                 if !payload.sideJobs.isEmpty && !existingStreamTemplates.contains(.sideJobs) {
                     modelContext.insert(IncomeStream(name: "Доп. заработок", icon: "wrench.and.screwdriver.fill", template: .sideJobs, sortOrder: nextOrder))
                     existingStreamTemplates.insert(.sideJobs)
+                    nextOrder += 1
+                    importedStreams += 1
+                }
+                if !(payload.itEntries ?? []).isEmpty && !existingStreamTemplates.contains(.it) {
+                    modelContext.insert(IncomeStream(name: "IT", icon: "laptopcomputer", template: .it, sortOrder: nextOrder))
+                    existingStreamTemplates.insert(.it)
                     importedStreams += 1
                 }
             }
@@ -613,6 +683,36 @@ struct SettingsView: View {
                     notes: dto.notes ?? ""
                 ))
                 existingCustomIDs.insert(candidateID)
+                importedCount += 1
+            }
+
+            for dto in (payload.itEntries ?? []) {
+                let candidateID = dto.id ?? UUID()
+                let title = dto.title.trimmingCharacters(in: .whitespacesAndNewlines)
+                let isDup = existingITIDs.contains(candidateID) || itEntries.contains {
+                    $0.title == title && cal.isDate($0.billingDate, inSameDayAs: dto.billingDate)
+                }
+                if isDup { skippedDuplicates += 1; continue }
+                let sanitizedPrice: Double? = dto.contractPrice.map { ProfileTransferService.sanitizeAmount($0) }
+                let rate = ProfileTransferService.sanitizeAmount(dto.exchangeRate)
+                modelContext.insert(ITProjectEntry(
+                    id: candidateID,
+                    title: title,
+                    client: (dto.client ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
+                    status: ITProjectStatus(rawValue: dto.status ?? "") ?? .planned,
+                    currency: AppCurrency(rawValue: dto.currency ?? "") ?? .usd,
+                    exchangeRate: rate > 0 ? rate : AppPreferences.defaultUsdRate,
+                    contractPrice: (sanitizedPrice ?? 0) > 0 ? sanitizedPrice : nil,
+                    receivedAmount: ProfileTransferService.sanitizeAmount(dto.receivedAmount),
+                    expenses: ProfileTransferService.sanitizeAmount(dto.expenses),
+                    billingDate: dto.billingDate,
+                    startDate: dto.startDate,
+                    endDate: dto.endDate,
+                    manualDaysSpent: (dto.manualDaysSpent ?? 0) > 0 ? dto.manualDaysSpent : nil,
+                    taskAndStack: (dto.taskAndStack ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
+                    paymentNotes: (dto.paymentNotes ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                ))
+                existingITIDs.insert(candidateID)
                 importedCount += 1
             }
 

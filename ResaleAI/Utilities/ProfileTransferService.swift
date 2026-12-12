@@ -11,11 +11,11 @@ import Foundation
 
 enum AppVersion {
     static var shortVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.3"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.4"
     }
 
     static var buildNumber: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "3"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "4"
     }
 
     static var displayString: String {
@@ -23,7 +23,7 @@ enum AppVersion {
     }
 }
 
-// MARK: - Backup / Profile Codable Schema (v3, backward-compatible with v1 & v2)
+// MARK: - Backup / Profile Codable Schema (v4, backward-compatible with v1–v3)
 
 struct BackupPayload: Codable {
     var schemaVersion: Int
@@ -32,6 +32,7 @@ struct BackupPayload: Codable {
     var incomeStreams: [IncomeStreamDTO]?
     var deals: [DealDTO]
     var customEntries: [CustomIncomeEntryDTO]?
+    var itEntries: [ITProjectDTO]?
     var djEntries: [DJEntryDTO]
     var waiterEntries: [WaiterEntryDTO]
     var sideJobs: [SideJobDTO]
@@ -115,12 +116,30 @@ struct BackupPayload: Codable {
         var isPaid: Bool?
         var notes: String?
     }
+
+    struct ITProjectDTO: Codable, Equatable {
+        var id: UUID?
+        var title: String
+        var client: String?
+        var status: String?
+        var currency: String?
+        var exchangeRate: Double?
+        var contractPrice: Double?
+        var receivedAmount: Double
+        var expenses: Double?
+        var billingDate: Date
+        var startDate: Date?
+        var endDate: Date?
+        var manualDaysSpent: Int?
+        var taskAndStack: String?
+        var paymentNotes: String?
+    }
 }
 
 // MARK: - Pure Transfer & Sanitization Helpers
 
 enum ProfileTransferService {
-    static let supportedSchemaVersions = 1...3
+    static let supportedSchemaVersions = 1...4
     /// Reasonable upper bound (1 trillion) to prevent Double overflow in financial calculations and exports.
     static let maxFinancialAmount: Double = 1_000_000_000_000
 

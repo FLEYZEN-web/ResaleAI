@@ -84,11 +84,13 @@ struct DashboardView: View {
 
     @AppStorage(AppPreferences.currencyKey) private var currencyRaw: String = AppCurrency.uah.rawValue
     @AppStorage(AppPreferences.languageKey) private var languageRaw: String = AppLanguage.ru.rawValue
+    @AppStorage(AppPreferences.usdRateKey) private var usdRate: Double = AppPreferences.defaultUsdRate
     @AppStorage("monthlyGoal") private var monthlyGoal: Double = 50000
 
     @Query private var deals: [Deal]
     @Query(sort: \IncomeStream.sortOrder) private var streams: [IncomeStream]
     @Query private var customEntries: [CustomIncomeEntry]
+    @Query private var itEntries: [ITProjectEntry]
     @Query private var djEntries: [DJEntry]
     @Query private var waiterEntries: [WaiterEntry]
     @Query private var sideJobs: [SideJobEntry]
@@ -108,7 +110,7 @@ struct DashboardView: View {
     private var lang: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .ru }
 
     private var isCompletelyEmpty: Bool {
-        deals.isEmpty && streams.isEmpty && customEntries.isEmpty &&
+        deals.isEmpty && streams.isEmpty && customEntries.isEmpty && itEntries.isEmpty &&
         djEntries.isEmpty && waiterEntries.isEmpty && sideJobs.isEmpty
     }
 
@@ -128,6 +130,7 @@ struct DashboardView: View {
         for e in waiterEntries { years.insert(cal.component(.year, from: e.date)) }
         for j in sideJobs { years.insert(cal.component(.year, from: j.date)) }
         for c in customEntries { years.insert(cal.component(.year, from: c.date)) }
+        for it in itEntries { years.insert(cal.component(.year, from: it.billingDate)) }
         let sortedYears = years.sorted(by: >).prefix(4).map { StatsPeriodFilter.year($0) }
         return sortedYears + [.all]
     }
@@ -153,6 +156,9 @@ struct DashboardView: View {
 
     private func periodTotal(for stream: IncomeStream) -> Double {
         switch stream.template {
+        case .it:
+            return itEntries.filter { $0.countsTowardIncome && matchesPeriod($0.billingDate) }
+                .reduce(0) { $0 + $1.netIncomeInBase(baseCurrency: currency) }
         case .dj:
             return djEntries.filter { $0.isCompleted && matchesPeriod($0.date) }
                 .reduce(0) { $0 + $1.netIncome }
@@ -170,6 +176,9 @@ struct DashboardView: View {
 
     private func streamSubtitle(for stream: IncomeStream) -> String {
         switch stream.template {
+        case .it:
+            let count = itEntries.filter { $0.countsTowardIncome && matchesPeriod($0.billingDate) }.count
+            return L10n.t(ru: "Проектов: \(count)", uk: "Проєктів: \(count)", en: "Projects: \(count)", lang: lang)
         case .dj:
             let hrs = Double(djEntries.filter { $0.isCompleted && matchesPeriod($0.date) }
                 .reduce(0) { $0 + $1.durationMinutes }) / 60.0
@@ -203,6 +212,7 @@ struct DashboardView: View {
         let soldDeals = deals.filter { $0.isSold && matchesPeriod($0.sellDate ?? $0.buyDate) }.count
         let streamOps = streams.reduce(0) { acc, stream in
             switch stream.template {
+            case .it:       return acc + itEntries.filter { $0.countsTowardIncome && matchesPeriod($0.billingDate) }.count
             case .dj:       return acc + djEntries.filter { $0.isCompleted && matchesPeriod($0.date) }.count
             case .waiter:   return acc + waiterEntries.filter { matchesPeriod($0.date) }.count
             case .sideJobs: return acc + sideJobs.filter { $0.isPaid && matchesPeriod($0.date) }.count
@@ -284,6 +294,13 @@ struct DashboardView: View {
 
         for stream in streams {
             switch stream.template {
+            case .it:
+                for entry in itEntries where entry.countsTowardIncome {
+                    let y = cal.component(.year, from: entry.billingDate)
+                    let m = cal.component(.month, from: entry.billingDate)
+                    guard matchesYear(y) else { continue }
+                    streamMap[Key(year: y, month: m), default: [:]][stream.id, default: 0] += entry.netIncomeInBase(baseCurrency: currency)
+                }
             case .dj:
                 for entry in djEntries where entry.isCompleted {
                     let y = cal.component(.year, from: entry.date)
@@ -349,6 +366,18 @@ struct DashboardView: View {
         }
         for stream in streams {
             switch stream.template {
+            case .it:
+                for e in itEntries where e.countsTowardIncome {
+                    items.append(RecentStreamActivity(
+                        id: e.id,
+                        title: e.title,
+                        subtitle: e.client.isEmpty ? e.status.label(lang: lang) : "\(e.client) • \(e.status.label(lang: lang))",
+                        category: stream.name,
+                        icon: stream.icon,
+                        date: e.billingDate,
+                        amount: e.netIncomeInBase(baseCurrency: currency)
+                    ))
+                }
             case .dj:
                 for e in djEntries {
                     items.append(RecentStreamActivity(
@@ -920,6 +949,8 @@ struct DashboardView: View {
 
         let monthStreams = streams.reduce(0.0) { acc, stream in
             switch stream.template {
+            case .it:
+                return acc + itEntries.filter { $0.countsTowardIncome && isCurrentMonth($0.billingDate) }.reduce(0.0) { $0 + $1.netIncomeInBase(baseCurrency: currency) }
             case .dj:
                 return acc + djEntries.filter { $0.isCompleted && isCurrentMonth($0.date) }.reduce(0.0) { $0 + $1.netIncome }
             case .waiter:
@@ -1108,7 +1139,10 @@ struct DashboardView: View {
                     .frame(width: 108, alignment: .trailing)
             }
             Spacer()
-            Text(L10n.t(ru: "Итого", uk: "Разом", en: "Total", lang: lang)).frame(width: 120, alignment: .trailing)
+            Text(L10n.t(ru: "Итого", uk: "Разом", en: "Total", lang: lang)).frame(width: 112, alignment: .trailing)
+            if currency != .usd && usdRate > 0 {
+                Text("USD (~)").frame(width: 88, alignment: .trailing)
+            }
         }
         .font(.system(size: 11.5, weight: .medium))
         .foregroundStyle(DesignTokens.mutedText(isDark: isDark))
@@ -1147,7 +1181,15 @@ struct DashboardView: View {
                         .font(.system(size: 13, weight: .semibold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(DesignTokens.primaryText(isDark: isDark))
-                        .frame(width: 120, alignment: .trailing)
+                        .frame(width: 112, alignment: .trailing)
+
+                    if currency != .usd && usdRate > 0 {
+                        Text(Formatters.currencyString(m.total / usdRate, currency: .usd))
+                            .font(.system(size: 12, weight: .medium, design: .rounded))
+                            .monospacedDigit()
+                            .foregroundStyle(DesignTokens.secondaryText(isDark: isDark))
+                            .frame(width: 88, alignment: .trailing)
+                    }
                 }
                 .padding(.vertical, 6)
                 Divider().overlay(Color.primary.opacity(0.06))

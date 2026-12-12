@@ -111,6 +111,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 enum AppPreferences {
     static let currencyKey = "appCurrency"
     static let languageKey = "appLanguage"
+    static let usdRateKey = "usdToBaseRate"
+    static let defaultUsdRate: Double = 45.21
 
     static var currentCurrency: AppCurrency {
         let raw = UserDefaults.standard.string(forKey: currencyKey) ?? AppCurrency.uah.rawValue
@@ -120,6 +122,11 @@ enum AppPreferences {
     static var currentLanguage: AppLanguage {
         let raw = UserDefaults.standard.string(forKey: languageKey) ?? AppLanguage.ru.rawValue
         return AppLanguage(rawValue: raw) ?? .ru
+    }
+
+    static var currentUsdRate: Double {
+        let val = UserDefaults.standard.double(forKey: usdRateKey)
+        return val > 0 ? val : defaultUsdRate
     }
 }
 

@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		T11111111111111111111101 /* ResaleAITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T22222222222222222222201 /* ResaleAITests.swift */; };
+		B99999999999999999999997 /* ITView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999997 /* ITView.swift */; };
+		B99999999999999999999996 /* ITProjectEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999996 /* ITProjectEntry.swift */; };
 		B99999999999999999999995 /* ProfileTransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999995 /* ProfileTransferService.swift */; };
 		B99999999999999999999994 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999994 /* AppPreferences.swift */; };
 		B99999999999999999999993 /* AnimatedNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99999999999999999999993 /* AnimatedNumber.swift */; };
@@ -56,6 +58,8 @@
 /* Begin PBXFileReference section */
 		T22222222222222222222201 /* ResaleAITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResaleAITests.swift; sourceTree = "<group>"; };
 		T22222222222222222222202 /* ResaleAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ResaleAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A99999999999999999999997 /* ITView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITView.swift; sourceTree = "<group>"; };
+		A99999999999999999999996 /* ITProjectEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITProjectEntry.swift; sourceTree = "<group>"; };
 		A99999999999999999999995 /* ProfileTransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTransferService.swift; sourceTree = "<group>"; };
 		A99999999999999999999994 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
 		A99999999999999999999993 /* AnimatedNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedNumber.swift; sourceTree = "<group>"; };
@@ -103,6 +107,14 @@
 				T22222222222222222222201 /* ResaleAITests.swift */,
 			);
 			path = ResaleAITests;
+			sourceTree = "<group>";
+		};
+		G66666666666666666666666 /* IT */ = {
+			isa = PBXGroup;
+			children = (
+				A99999999999999999999997,
+			);
+			path = IT;
 			sourceTree = "<group>";
 		};
 		G55555555555555555555555 /* CustomStreams */ = {
@@ -163,6 +175,7 @@
 		BF657CFE8769AAE6C0570C29 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				A99999999999999999999996,
 				A99999999999999999999991,
 				A44444444444444444444444,
 				A55555555555555555555555,
@@ -186,6 +199,7 @@
 		58492F208780FA5EF3807E8F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				G66666666666666666666666,
 				G55555555555555555555555,
 				AF25E94FE9C780A02FA457BC,
 				E75C0BB6E100A0671F06FC26,
@@ -331,6 +345,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B99999999999999999999997,
+				B99999999999999999999996,
 				B99999999999999999999995,
 				B99999999999999999999994,
 				B99999999999999999999993,
@@ -490,7 +506,7 @@
 				CODE_SIGN_ENTITLEMENTS = ResaleAI/ResaleAI.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -501,7 +517,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -520,7 +536,7 @@
 				CODE_SIGN_ENTITLEMENTS = ResaleAI/ResaleAI.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -531,7 +547,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -547,10 +563,10 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -563,10 +579,10 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.flipper.resaleai.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;

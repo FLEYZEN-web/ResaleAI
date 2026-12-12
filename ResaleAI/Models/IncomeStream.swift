@@ -13,6 +13,7 @@ import SwiftUI
 
 enum IncomeStreamTemplate: String, Codable, CaseIterable, Identifiable {
     case custom = "custom"
+    case it = "it"
     case dj = "dj"
     case waiter = "waiter"
     case sideJobs = "sideJobs"
@@ -22,6 +23,7 @@ enum IncomeStreamTemplate: String, Codable, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .custom:   return "Свой источник (универсальный)"
+        case .it:       return "IT / Фриланс (Проекты)"
         case .waiter:   return "Смены и чаевые (Официант)"
         case .dj:       return "Event DJ / Выступления"
         case .sideJobs: return "Подработки / Разовые задачи"
@@ -30,7 +32,8 @@ enum IncomeStreamTemplate: String, Codable, CaseIterable, Identifiable {
 
     var descriptionText: String {
         switch self {
-        case .custom:   return "Фриланс, услуги, доставка, дизайн или любой другой заработок"
+        case .custom:   return "Услуги, доставка, дизайн или любой другой заработок"
+        case .it:       return "Заказы в $ / ₴ / €, предоплата, остаток, статусы, сроки и стек"
         case .waiter:   return "Ставка за смену, чаевые, премии и локации"
         case .dj:       return "Гонорары, чаевые, расходы, длительность и жанры"
         case .sideJobs: return "Задачи, рабочие часы, оплата и статус выплаты"
@@ -40,6 +43,7 @@ enum IncomeStreamTemplate: String, Codable, CaseIterable, Identifiable {
     var defaultIcon: String {
         switch self {
         case .custom:   return "briefcase.fill"
+        case .it:       return "laptopcomputer"
         case .waiter:   return "fork.knife"
         case .dj:       return "music.note.house.fill"
         case .sideJobs: return "wrench.and.screwdriver.fill"
@@ -49,6 +53,7 @@ enum IncomeStreamTemplate: String, Codable, CaseIterable, Identifiable {
     var defaultName: String {
         switch self {
         case .custom:   return ""
+        case .it:       return "IT"
         case .waiter:   return "Официант (Фицом)"
         case .dj:       return "Event DJ"
         case .sideJobs: return "Доп. заработок"

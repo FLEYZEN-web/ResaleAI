@@ -227,4 +227,94 @@ final class ResaleAITests: XCTestCase {
         XCTAssertEqual(AppLanguage.en.fullMonth(1), "January")
         XCTAssertEqual(L10n.t(ru: "Финансы", uk: "Фінанси", en: "Finance", lang: .en), "Finance")
     }
+
+    // MARK: - IT Projects & Schema v4
+
+    func testITProjectCalculationsAndCurrencyConversion() {
+        let start = MockData.calendarDate(year: 2026, month: 12, day: 8)
+        let end = MockData.calendarDate(year: 2026, month: 12, day: 12)
+        let project = ITProjectEntry(
+            title: "Map Vorex Express LLC",
+            client: "Vorex Express LLC",
+            status: .inProgress,
+            currency: .usd,
+            exchangeRate: 45.20710345,
+            contractPrice: 600,
+            receivedAmount: 300,
+            expenses: 10,
+            billingDate: end,
+            startDate: start,
+            endDate: end,
+            taskAndStack: "Next.js 15, TypeScript, MapLibre GL",
+            paymentNotes: "50% prepayment"
+        )
+
+        XCTAssertEqual(project.netIncomeInProjectCurrency, 290, accuracy: 0.001)
+        XCTAssertEqual(project.remainingInProjectCurrency, 300, accuracy: 0.001)
+        XCTAssertEqual(project.effectiveDaysSpent, 4)
+        XCTAssertEqual(project.netIncomeInBase(baseCurrency: .uah), 13110.06, accuracy: 0.01)
+        XCTAssertEqual(project.netIncomeInBase(baseCurrency: .usd), 290, accuracy: 0.001)
+        XCTAssertTrue(project.countsTowardIncome)
+
+        let planned = ITProjectEntry(
+            title: "Tg bot",
+            status: .planned,
+            currency: .usd,
+            contractPrice: nil,
+            receivedAmount: 0,
+            expenses: 0
+        )
+        XCTAssertEqual(planned.remainingInProjectCurrency, 0, accuracy: 0.001)
+        XCTAssertNil(planned.effectiveDaysSpent)
+        XCTAssertFalse(planned.countsTowardIncome)
+    }
+
+    func testBackupPayloadV4WithITProjectsRoundTrip() throws {
+        let streamID = UUID()
+        let itID = UUID()
+        let start = ISO8601DateFormatter().date(from: "2026-12-08T12:00:00Z")!
+        let end = ISO8601DateFormatter().date(from: "2026-12-12T12:00:00Z")!
+
+        let payload = BackupPayload(
+            schemaVersion: 4,
+            appVersion: "1.4",
+            exportedAt: end,
+            incomeStreams: [
+                .init(id: streamID, name: "IT", icon: "laptopcomputer", template: "it", sortOrder: 0, createdAt: start)
+            ],
+            deals: [],
+            customEntries: [],
+            itEntries: [
+                .init(
+                    id: itID,
+                    title: "Map Vorex Express LLC",
+                    client: "Vorex Express LLC",
+                    status: ITProjectStatus.inProgress.rawValue,
+                    currency: AppCurrency.usd.rawValue,
+                    exchangeRate: 45.20710345,
+                    contractPrice: 600,
+                    receivedAmount: 300,
+                    expenses: 10,
+                    billingDate: end,
+                    startDate: start,
+                    endDate: end,
+                    manualDaysSpent: nil,
+                    taskAndStack: "Next.js 15, MapLibre GL",
+                    paymentNotes: "50% prepayment"
+                )
+            ],
+            djEntries: [],
+            waiterEntries: [],
+            sideJobs: []
+        )
+
+        let data = try ProfileTransferService.encode(payload)
+        let decoded = try ProfileTransferService.decode(from: data)
+
+        XCTAssertEqual(decoded.schemaVersion, 4)
+        XCTAssertEqual(decoded.incomeStreams?.first?.template, "it")
+        XCTAssertEqual(decoded.itEntries?.count, 1)
+        XCTAssertEqual(decoded.itEntries?.first?.contractPrice, 600)
+        XCTAssertEqual(decoded.itEntries?.first?.receivedAmount, 300)
+    }
 }

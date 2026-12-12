@@ -36,6 +36,7 @@ enum MockData {
             Deal.self,
             IncomeStream.self,
             CustomIncomeEntry.self,
+            ITProjectEntry.self,
             DJEntry.self,
             WaiterEntry.self,
             SideJobEntry.self

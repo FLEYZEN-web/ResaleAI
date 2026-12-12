@@ -29,6 +29,7 @@ struct ContentView: View {
     @Query private var deals: [Deal]
     @Query(sort: \IncomeStream.sortOrder) private var streams: [IncomeStream]
     @Query private var customEntries: [CustomIncomeEntry]
+    @Query private var itEntries: [ITProjectEntry]
     @Query private var djEntries: [DJEntry]
     @Query private var waiterEntries: [WaiterEntry]
     @Query private var sideJobs: [SideJobEntry]
@@ -38,6 +39,7 @@ struct ContentView: View {
 
     private func entryCount(for stream: IncomeStream) -> Int {
         switch stream.template {
+        case .it:       return itEntries.count
         case .dj:       return djEntries.count
         case .waiter:   return waiterEntries.count
         case .sideJobs: return sideJobs.count
@@ -323,6 +325,8 @@ struct ContentView: View {
         case .stream(let id):
             if let stream = streams.first(where: { $0.id == id }) {
                 switch stream.template {
+                case .it:
+                    ITView()
                 case .dj:
                     DJView()
                 case .waiter:
